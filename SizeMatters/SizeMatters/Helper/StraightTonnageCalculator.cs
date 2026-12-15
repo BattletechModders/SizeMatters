@@ -1,4 +1,7 @@
-﻿using CustomUnits;
+﻿#if !NO_CU
+using CustomUnits;
+#endif
+
 using HBS.Collections;
 using System;
 
@@ -6,11 +9,6 @@ namespace SizeMatters.Helper
 {
     public static class StraightTonnageCalculator
     {
-        public static string CacheKey(AbstractActor attacker, ICombatant target)
-        {
-            return $"{attacker.DistinctId()}-{target.DistinctId()}";
-        }
-
         public static int Modifier(AbstractActor attacker, ICombatant target)
         {
             int modifier = 0;
@@ -87,6 +85,7 @@ namespace SizeMatters.Helper
             }
             else if (combatant is Mech mech)
             {
+                #if !NO_CU
                 UnitCustomInfo customInfo = mech.GetCustomInfo();
                 if (customInfo != null && customInfo.SquadInfo != null && customInfo.SquadInfo.Troopers > 1)
                 {
@@ -98,11 +97,29 @@ namespace SizeMatters.Helper
                     tonnage = mech.tonnage;
                     Mod.Log.Debug?.Write($"Using tonnage: {mech.tonnage} for mech: {mech.DistinctId()}");
                 }
+                #else
+                tonnage = mech.tonnage;
+                Mod.Log.Debug?.Write($"Using tonnage: {mech.tonnage} for mech: {mech.DistinctId()}");       
+                #endif
             }
             else if (combatant is Vehicle vehicle)
             {
                 tonnage = vehicle.tonnage;
                 Mod.Log.Debug?.Write($"Using tonnage: {vehicle.tonnage} for vehicle: {vehicle.DistinctId()}");
+            }
+            
+            if (combatant is AbstractActor actor)
+            {
+                foreach (string tag in actor.GetTags())
+                {
+                    if (Mod.Config.UnitTonnageRatio.TryGetValue(tag, out float tonnageRatio))
+                    {
+                        Mod.Log.Debug?.Write($"Applying Unit Tonnage Ratio {tonnageRatio} from tag {tag}");
+                        Mod.Log.Debug?.Write($"  New Tonnage is: {tonnage} * {tonnageRatio} = {tonnage * tonnageRatio}");
+                        tonnage *= tonnageRatio;
+                        break;
+                    }
+                }
             }
 
             if (tonnage > Mod.Config.TonnageCapMax)
