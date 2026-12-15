@@ -31,10 +31,10 @@ namespace SizeMatters.Patches
     public static class ToHit_GetAllModifiers
     {
 
-        [HarmonyBefore(new string[] { "Sheepy.BattleTechMod.AttackImprovementMod" })]
-        [HarmonyAfter(new string[] {
+        [HarmonyBefore(["Sheepy.BattleTechMod.AttackImprovementMod"])]
+        [HarmonyAfter([
             "io.mission.modrepuation", "dZ.Zappo.Pilot_Quirks", "us.frostraptor.IRTweaks", "us.frostraptor.CBTBehaviorsEnhanced", "us.frostraptor.LowVisibility"
-        })]
+        ])]
         private static void Postfix(ToHit __instance, ref float __result, AbstractActor attacker, Weapon weapon, ICombatant target,
             Vector3 attackPosition, Vector3 targetPosition, LineOfFireLevel lofLevel)
         {

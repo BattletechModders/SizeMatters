@@ -5,7 +5,7 @@
     {
         static void Postfix()
         {
-            Mod.Log.Trace?.Write("CGS:OCGD - entered.");
+            Mod.Log.Trace?.Log("CGS:OCGD - entered.");
 
             ModState.Reset();
         }

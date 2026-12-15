@@ -14,42 +14,37 @@ namespace SizeMatters
 
     public class ModConfig
     {
-        public bool Debug = false;
-        public bool Trace = false;
-
         public float TonnageDivisor = 5.0f;
         public int ModifierCap = 5;
 
         public float TonnageCapMin = 20f;
         public float TonnageCapMax = 150f;
         
-        public Dictionary<string, float> UnitTonnageRatio = new Dictionary<string, float>();
+        public VirtualTonnage VirtualTonnage = new();
+		public Dictionary<string, float> UnitTonnageRatio = [];
 
-        public VirtualTonnage VirtualTonnage = new VirtualTonnage();
-
-        public Dictionary<string, float> StatisticsToAddPerTon = new Dictionary<string, float>();
+		public Dictionary<string, float> StatisticsToAddPerTon = [];
         public string IgnoreSizeModifierTag = "IgnoreSizeMatters";
 
         public void LogConfig()
         {
-            Mod.Log.Info?.Write("=== MOD CONFIG BEGIN ===");
-            Mod.Log.Info?.Write($"  DEBUG: {this.Debug} Trace: {this.Trace}");
-            Mod.Log.Info?.Write($"");
-            Mod.Log.Info?.Write($"  TonnageDivisor: {this.TonnageDivisor}  TonnageCap - Min: {this.TonnageCapMin}  Max: {this.TonnageCapMax}  ModifierCap: {this.ModifierCap} IgnoreTag: {this.IgnoreSizeModifierTag}");
-            Mod.Log.Info?.Write($"  UnitTonnageRatio:");
+            Mod.Log.Info?.Log("=== MOD CONFIG BEGIN ===");
+            Mod.Log.Info?.Log($"");
+            Mod.Log.Info?.Log($"  TonnageDivisor: {this.TonnageDivisor}  TonnageCap - Min: {this.TonnageCapMin}  Max: {this.TonnageCapMax}  ModifierCap: {this.ModifierCap} IgnoreTag: {this.IgnoreSizeModifierTag}");
+            Mod.Log.Info?.Log($"  UnitTonnageRatio:");
             foreach (string stat in this.UnitTonnageRatio.Keys)
             {
-                Mod.Log.Info?.Write($"    {stat}: {this.UnitTonnageRatio[stat]}");
+                Mod.Log.Info?.Log($"    {stat}: {this.UnitTonnageRatio[stat]}");
             }
-            Mod.Log.Info?.Write($"  Virtual Tonnage - Turrets => light: {this.VirtualTonnage.LightTurret}  medium: {this.VirtualTonnage.MediumTurret}  heavy: {this.VirtualTonnage.HeavyTurret}");
-            Mod.Log.Info?.Write($"  Virtual Tonnage - Building: {this.VirtualTonnage.Building}");
-            Mod.Log.Info?.Write($"  StatisticsToAddPerTon:");
+            Mod.Log.Info?.Log($"  Virtual Tonnage - Turrets => light: {this.VirtualTonnage.LightTurret}  medium: {this.VirtualTonnage.MediumTurret}  heavy: {this.VirtualTonnage.HeavyTurret}");
+            Mod.Log.Info?.Log($"  Virtual Tonnage - Building: {this.VirtualTonnage.Building}");
+            Mod.Log.Info?.Log($"  StatisticsToAddPerTon:");
             foreach (string stat in this.StatisticsToAddPerTon.Keys)
             {
-                Mod.Log.Info?.Write($"    {stat}: {this.StatisticsToAddPerTon[stat]}");
+                Mod.Log.Info?.Log($"    {stat}: {this.StatisticsToAddPerTon[stat]}");
             }
 
-            Mod.Log.Info?.Write("=== MOD CONFIG END ===");
+            Mod.Log.Info?.Log("=== MOD CONFIG END ===");
         }
 
         public void Init()

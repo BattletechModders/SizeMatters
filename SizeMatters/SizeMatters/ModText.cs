@@ -6,7 +6,7 @@ namespace SizeMatters
     {
         public const string LT_AttackModSizeDelta = "ATK_MOD_SIZE_DELTA";
 
-        public Dictionary<string, string> Label = new Dictionary<string, string>
+        public Dictionary<string, string> Label = new()
         {
             { LT_AttackModSizeDelta, "SIZE DELTA" },
         };

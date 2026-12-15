@@ -14,7 +14,7 @@ namespace SizeMatters.Patches
                 float stat = 1 + entry.Value * tonnage;
                 __instance.StatCollection.Set(entry.Key, stat);
 
-                Mod.Log.Info?.Write($"Applying {entry.Key} {stat} to {__instance.UnitName}");
+                Mod.Log.Info?.Log($"Applying {entry.Key} {stat} to {__instance.UnitName}");
             }
         }
     }

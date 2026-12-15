@@ -32,9 +32,9 @@
     <AssemblyTitle>SizeMatters</AssemblyTitle>
     <Product>SizeMatters</Product>
     <Copyright>Copyright © 2023</Copyright>
-    <AssemblyVersion>2.2.0</AssemblyVersion>
-    <FileVersion>2.2.0</FileVersion>
-    <LangVersion>11</LangVersion>
+    <AssemblyVersion>2.3.0</AssemblyVersion>
+    <FileVersion>2.3.0</FileVersion>
+    <LangVersion>12</LangVersion>
     <Configurations>Debug;Release;ReleaseNoCU</Configurations>
     <Platforms>AnyCPU</Platforms>
   </PropertyGroup>
@@ -50,17 +50,19 @@
     <PublicizerRuntimeStrategies>Unsafe</PublicizerRuntimeStrategies>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="Krafs.Publicizer" Version="2.2.1" />
-    <Publicize Include="Assembly-CSharp;UnityEngine.UI" />
+    <PackageReference Include="Krafs.Publicizer" Version="2.3.2" />
+    <Publicize Include="Assembly-CSharp" />
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="HarmonyX" Version="2.10.1">
+    <PackageReference Include="HarmonyX" Version="2.16.1">
       <PrivateAssets>all</PrivateAssets>
       <ExcludeAssets>runtime</ExcludeAssets>
     </PackageReference>
 
     <Reference Include="Assembly-CSharp">
+      <!-- Note the link to the injected path, see ModTekSimpleInjector.SizeMatters.xml -->
+      <HintPath>$(DeployedModPath)\..\..\.modtek\AssembliesInjected\Assembly-CSharp.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="IRBTModUtils">
@@ -69,6 +71,10 @@
     </Reference>
     <Reference Include="CustomUnits">
       <HintPath>$(DeployedModPath)\..\CustomUnits\CustomUnits.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="ModTek">
+      <HintPath>$(DeployedModPath)\..\..\ModTek\lib\ModTek.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="Newtonsoft.Json">

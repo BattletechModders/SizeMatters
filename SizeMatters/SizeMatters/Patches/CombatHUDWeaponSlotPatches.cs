@@ -14,7 +14,7 @@ namespace SizeMatters.Patches
         {
             if (__instance == null || ___displayedWeapon == null || ___HUD.SelectedActor == null || target == null) { return; }
 
-            Mod.Log.Trace?.Write("CHUDWS:SHC - entered.");
+            Mod.Log.Trace?.Log("CHUDWS:SHC - entered.");
 
             if (___displayedWeapon.weaponDef != null && ___displayedWeapon.weaponDef.ComponentTags != null && ___displayedWeapon.weaponDef.ComponentTags.Contains(Mod.Config.IgnoreSizeModifierTag))
             {

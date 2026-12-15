@@ -1,0 +1,18 @@
+{
+  "TonnageDivisor": 15,
+  "ModifierCap": 5,
+  "TonnageCapMin": 20,
+  "TonnageCapMax" : 150,
+  "VirtualTonnage": {
+    "LightTurret": 40,
+    "MediumTurret": 60,
+    "HeavyTurret": 80,
+    "DefaultTurret": 100,
+    "Building": 60
+  },
+  "UnitTonnageRatio" : {
+  },
+  "StatisticsToAddPerTon": {
+    "CACIncomingHeatMult": -0.0025
+  }
+}
